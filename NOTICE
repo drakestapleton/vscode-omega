@@ -19,6 +19,6 @@ syntaxes/omega.tmLanguage.json follows aien-dev/tree-sitter-omega (Apache-2.0 WI
 its reserved-word lists come from aien-dev/omega-mv seed/omc/omc.om (Apache-2.0).
 
 "AienOS", "Aien", "aienux", "Interplane", "Interplane Strand Exchange",
-"Omega Helix", "Omega Verdant", "Omegese", "HopBot", and
-"Omega Studio" (TM) are trademarks or brand designations of M. Drake Stapleton.
+"Omega Helix", "Omegese", "HopBot", and "Omega Studio" (TM) are trademarks
+or brand designations of M. Drake Stapleton.
 Section 6 of the Apache License, Version 2.0 does not grant trademark rights.
