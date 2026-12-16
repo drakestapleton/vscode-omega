@@ -5,7 +5,7 @@
   "fileTypes": [
     "om"
   ],
-  "comment": "Follows aien-dev/tree-sitter-omega grammar.js and queries/highlights.scm (word lists copied from there; CI checks token agreement over the omega-mv corpus).",
+  "comment": "TextMate grammar for Omega (.om), aligned with drakestapleton/omega-mv seed/omc/omc.om and seed/omc/genkw.awk; PCRE2-validated for GitHub Linguist.",
   "patterns": [
     {
       "include": "#comment"
@@ -35,12 +35,18 @@
       "match": "(?:^|(?<=[ \\t]))note(?:[ \\t\\r()].*)?$"
     },
     "profile": {
-      "match": "^\\s*(om2|ir)(?![A-Za-z0-9_])((?:[ \\t]+[A-Za-z_][A-Za-z0-9_]*)*)[ \\t]*$",
+      "match": "^\\s*(?:(om2|ir|usage|check)(?![A-Za-z0-9_])((?:[ \\t]+[A-Za-z_][A-Za-z0-9_]*)*)|(target)[ \\t]+(a64linux|a64macos|a64efi|x86linux|x86efi|wasm|spirv|sm121|xe))[ \\t]*$",
       "captures": {
         "1": {
           "name": "keyword.other.directive.omega"
         },
         "2": {
+          "name": "keyword.other.directive.omega"
+        },
+        "3": {
+          "name": "keyword.other.directive.omega"
+        },
+        "4": {
           "name": "keyword.other.directive.omega"
         }
       }
@@ -194,11 +200,11 @@
         },
         {
           "name": "support.type.builtin.omega",
-          "match": "(?<![A-Za-z0-9_])(?:ushort|uchar|ulong|short|bool|uint|byte|long|void|u16|u32|u64|i16|int|i32|i64|f32|f64|u8|i8)(?![A-Za-z0-9_])"
+          "match": "(?<![A-Za-z0-9_])(?:ushort|uchar|ulong|short|bool|uint|byte|long|void|u16|u32|u64|i16|int|i32|i64|f32|f64|qty|u8|i8)(?![A-Za-z0-9_])"
         },
         {
           "name": "keyword.operator.word.omega",
-          "match": "(?<![A-Za-z0-9_])(?:offsetof|bitcast|sizeof|fsqrt|rotr|rotl|fabs|fmin|fmax|add|sub|mul|div|rem|and|xor|shl|shr|neg|not|or|eq|ne|lt|le|gt|ge)(?![A-Za-z0-9_])"
+          "match": "(?<![A-Za-z0-9_])(?:offsetof|bitcast|sizeof|fsqrt|rotr|rotl|fabs|fmin|fmax|fma|add|sub|mul|div|rem|and|xor|shl|shr|neg|not|or|eq|ne|lt|le|gt|ge)(?![A-Za-z0-9_])"
         },
         {
           "name": "storage.modifier.omega",
@@ -214,7 +220,7 @@
         },
         {
           "name": "support.function.builtin.omega",
-          "match": "(?<![A-Za-z0-9_])(?:truncate|shutdown|mapwrite|sockname|execprog|peercred|readlnk|sockopt|envread|faccess|geteuid|getegid|getppid|getpgid|setpgid|mapdrop|mapread|devcall|mapaddr|maphold|mapbind|renames|killpid|pipefds|getdnts|connect|waitpid|sleepns|argread|socknew|makedir|pollfds|sendmsg|pwrite|random|envcnt|ftrunc|symlnk|getuid|getgid|fchdir|fdsync|setsid|getsid|syncfs|devctl|mapnew|uvmctl|mapget|mapset|realns|getpid|waitio|argcnt|fclose|fchmod|listen|accept|monons|unlink|write|pread|chdir|chmod|lstat|chown|umask|memfd|flock|rmdir|fstat|fsync|fseek|dupfd|fopen|read|stat|link|bind|recv|send|fork|get|len|cwd)(?![A-Za-z0-9_])"
+          "match": "(?<![A-Za-z0-9_])(?:truncate|shutdown|mapwrite|sockname|execprog|peercred|vfiomapw|cpufence|cpurelax|execpure|peername|readlnk|sockopt|envread|faccess|geteuid|getegid|getppid|getpgid|setpgid|mapdrop|mapread|devcall|mapaddr|maphold|mapbind|renames|killpid|pipefds|getdnts|connect|waitpid|sleepns|argread|socknew|makedir|pollfds|sendmsg|vfioctl|vfiomap|eventfd|vfioirq|execenv|prlimit|setprio|getprio|enlarge|pwrite|random|envcnt|ftrunc|symlnk|getuid|getgid|fchdir|fdsync|setsid|getsid|syncfs|devctl|mapnew|uvmctl|mapget|mapset|realns|getpid|waitio|argcnt|fclose|fchmod|listen|accept|monons|unlink|cpuset|cpuget|cpunow|kfdctl|kfdmap|kfdres|sendfd|recvfd|write|pread|chdir|chmod|lstat|chown|umask|memfd|flock|rmdir|fstat|fsync|fseek|dupfd|fopen|scrub|read|stat|link|bind|recv|send|fork|get|len|cwd|dit)(?![A-Za-z0-9_])"
         },
         {
           "name": "keyword.operator.assignment.omega",

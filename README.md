@@ -1,31 +1,23 @@
 # Omega for VS Code
 
 Syntax highlighting, snippets, and optional `omc` diagnostics and formatting for Omega (`.om`), the
-language of [aien-dev/omega-mv](https://github.com/aien-dev/omega-mv).
+language of [drakestapleton/omega-mv](https://interplane.io/drakestapleton/omega-mv) ([GitHub mirror](https://github.com/drakestapleton/omega-mv)).
 
-[![extension](https://github.com/aien-dev/vscode-omega/actions/workflows/ci.yml/badge.svg)](https://github.com/aien-dev/vscode-omega/actions/workflows/ci.yml)
+[![extension](https://github.com/drakestapleton/vscode-omega/actions/workflows/ci.yml/badge.svg)](https://github.com/drakestapleton/vscode-omega/actions/workflows/ci.yml)
 
-**Connected repos:** [aien-dev/omega-mv](https://github.com/aien-dev/omega-mv) (the language and
+**Connected repos:** [drakestapleton/omega-mv](https://interplane.io/drakestapleton/omega-mv) (the language and
 `omc`, pinned in [`omega.ref`](omega.ref)) ·
-[aien-dev/tree-sitter-omega](https://github.com/aien-dev/tree-sitter-omega) (the tree-sitter grammar my
-TextMate grammar is checked against, pinned in [`tree-sitter-omega.ref`](tree-sitter-omega.ref)).
+Canonical GitHub Linguist TextMate grammar (`source.omega`, `syntaxes/omega.tmLanguage.json`).
 
 ## Install
 
-I publish each version as a GitHub Release with its sha256. Download `omega-<version>.vsix` and
-`omega-<version>.vsix.sha256` from the [Releases page](https://github.com/aien-dev/vscode-omega/releases), then:
+Install from a built `.vsix` or build locally:
 
 ```sh
-sha256sum -c omega-0.1.0.vsix.sha256
-code --install-extension omega-0.1.0.vsix
-```
-
-Or build it yourself:
-
-```sh
-git clone https://github.com/aien-dev/vscode-omega && cd vscode-omega
+git clone https://interplane.io/drakestapleton/vscode-omega.git && cd vscode-omega
 npm ci
-npx --no-install vsce package --no-dependencies -o omega-0.1.0.vsix
+npx --no-install vsce package --no-dependencies -o omega-0.2.0.vsix
+code --install-extension omega-0.2.0.vsix
 ```
 
 The extension is not on the Visual Studio Marketplace or Open VSX yet.
@@ -51,7 +43,7 @@ else the first `omc` on `PATH`. Without one, the extension highlights and stays 
 `omc` is a static AArch64 Linux program. On an AArch64 Linux machine:
 
 ```sh
-git clone https://github.com/aien-dev/omega-mv && cd omega-mv
+git clone https://interplane.io/drakestapleton/omega-mv.git && cd omega-mv
 sh seed/omega-from-seed.sh      # writes seed/out/omc
 ```
 

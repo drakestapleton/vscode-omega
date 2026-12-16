@@ -1,0 +1,123 @@
+vscode-omega TextMate grammar verification receipt
+date_utc: 2026-12-16T20:19:12Z
+grammar_file: syntaxes/omega.tmLanguage.json
+grammar_sha256: 204547ab6c7e54ceb60be8e3f916e6c4998f6c3b49274d011e780d12951d3265
+license_sha256: c4cdd93ac70fe25b664c71dff5380032ad3d6b0b4474c43ad4d0edf7c7881fb2
+command: OMC=~/.local/bin/omc OMEGA_REQUIRE_OMC=1 OMEGA_REQUIRE_PCRE2=1 npm test
+
+> omega@0.2.0 test
+> node --test test/omc.test.js test/grammar.test.js
+
+TAP version 13
+# Subtest: grammar metadata matches GitHub Linguist and VS Code requirements
+ok 1 - grammar metadata matches GitHub Linguist and VS Code requirements
+  ---
+  duration_ms: 8.055917
+  type: 'test'
+  ...
+# Subtest: all TextMate regexes compile in JavaScript RegExp and PCRE2
+ok 2 - all TextMate regexes compile in JavaScript RegExp and PCRE2
+  ---
+  duration_ms: 2104.518125
+  type: 'test'
+  ...
+# Subtest: grammar covers seeded omc types, operators, directives, and host/device builtins
+ok 3 - grammar covers seeded omc types, operators, directives, and host/device builtins
+  ---
+  duration_ms: 20.701
+  type: 'test'
+  ...
+# Subtest: profile directive matches target lines without hijacking variable assignments
+ok 4 - profile directive matches target lines without hijacking variable assignments
+  ---
+  duration_ms: 8.702
+  type: 'test'
+  ...
+# Subtest: note comment rule matches comments but not identifiers starting with note
+ok 5 - note comment rule matches comments but not identifiers starting with note
+  ---
+  duration_ms: 1.668958
+  type: 'test'
+  ...
+# Subtest: parseDiagnostics: human line only
+ok 6 - parseDiagnostics: human line only
+  ---
+  duration_ms: 4.288
+  type: 'test'
+  ...
+# Subtest: parseDiagnostics: om2 diag record replaces its human line
+ok 7 - parseDiagnostics: om2 diag record replaces its human line
+  ---
+  duration_ms: 0.683042
+  type: 'test'
+  ...
+# Subtest: parseDiagnostics: unrelated stderr gives nothing
+ok 8 - parseDiagnostics: unrelated stderr gives nothing
+  ---
+  duration_ms: 2.1615
+  type: 'test'
+  ...
+# Subtest: findOmc: explicit path that is not executable gives null
+ok 9 - findOmc: explicit path that is not executable gives null
+  ---
+  duration_ms: 1.6095
+  type: 'test'
+  ...
+# Subtest: check: an accepted unit has no diagnostics
+ok 10 - check: an accepted unit has no diagnostics
+  ---
+  duration_ms: 39.9245
+  type: 'test'
+  ...
+# Subtest: check: unclosed paren (omega-mv seed/omc/tests/paren/neg_unclosed.om) is error 16 at line 3
+ok 11 - check: unclosed paren (omega-mv seed/omc/tests/paren/neg_unclosed.om) is error 16 at line 3
+  ---
+  duration_ms: 7.881125
+  type: 'test'
+  ...
+# Subtest: check: om2 diag unit cut at end of input (seed/omc/om2/s1/diag-eof.om) gives a column
+ok 12 - check: om2 diag unit cut at end of input (seed/omc/om2/s1/diag-eof.om) gives a column
+  ---
+  duration_ms: 10.465083
+  type: 'test'
+  ...
+# Subtest: format: blanks between words become one space, notes and indentation kept
+ok 13 - format: blanks between words become one space, notes and indentation kept
+  ---
+  duration_ms: 27.150958
+  type: 'test'
+  ...
+# Subtest: format: a refused unit is not rewritten and its line is the buffer line
+ok 14 - format: a refused unit is not rewritten and its line is the buffer line
+  ---
+  duration_ms: 8.783833
+  type: 'test'
+  ...
+# Subtest: snippets: every snippet has a prefix, body and description
+ok 15 - snippets: every snippet has a prefix, body and description
+  ---
+  duration_ms: 1.600958
+  type: 'test'
+  ...
+# Subtest: snippets: OM-1 snippets expand to a unit omc accepts
+ok 16 - snippets: OM-1 snippets expand to a unit omc accepts
+  ---
+  duration_ms: 11.656041
+  type: 'test'
+  ...
+# Subtest: snippets: OM-2 snippets expand to a unit omc accepts
+ok 17 - snippets: OM-2 snippets expand to a unit omc accepts
+  ---
+  duration_ms: 7.273209
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2429.103
+negative_control_fake_omc: FAIL_AS_REQUIRED

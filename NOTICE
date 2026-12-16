@@ -1,12 +1,12 @@
-AIEN Sovereign Ecosystem (AienOS / Omega / CUDA++ / INTERPLANE)
-Copyright 2024-2026 Drake Stapleton and AIEN Contributors (https://github.com/aien-dev)
+AIEN Sovereign Ecosystem (AienOS / Omega / INTERPLANE)
+Copyright 2024-2026 Drake Stapleton and AIEN Contributors (https://github.com/drakestapleton)
 
 This product includes software developed as part of the AIEN Sovereign
 Ecosystem (https://www.aienos.com).
 
-The Omega language (omega-mv), CUDA++ GPU toolchain (CUDApp), Aienux kernel,
-INTERPLANE protocol, and FORGE realization layer (physics-mv) are foundational
-components designed and architected by Drake Stapleton.
+The Omega language (omega-mv), Aienux kernel, INTERPLANE protocol, and FORGE
+realization layer (physics-mv) are foundational components designed and
+architected by Drake Stapleton.
 
 LLVM EXCEPTION:
 This software is licensed under the Apache License, Version 2.0 with LLVM
@@ -15,8 +15,8 @@ software to be distributed under terms of the recipient's choosing, and
 resolves the GPLv2 patent/indemnity conflict described in the exception text.
 
 THIRD-PARTY COMPONENTS:
-syntaxes/omega.tmLanguage.json follows aien-dev/tree-sitter-omega (Apache-2.0 WITH LLVM-exception);
-its reserved-word lists come from aien-dev/omega-mv seed/omc/omc.om (Apache-2.0).
+syntaxes/omega.tmLanguage.json follows drakestapleton/omega-mv seed/omc/omc.om
+and seed/omc/genkw.awk (Apache-2.0 WITH LLVM-exception).
 
 "AienOS", "Aien", "aienux", "Interplane", "Interplane Strand Exchange",
 "Omega Helix", "Omegese", "HopBot", and "Omega Studio" (TM) are trademarks

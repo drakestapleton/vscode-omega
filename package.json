@@ -1,21 +1,21 @@
 {
   "name": "omega",
   "displayName": "Omega (.om)",
-  "description": "Syntax highlighting, snippets, and optional omc diagnostics and formatting for Omega (.om), the language of aien-dev/omega-mv.",
-  "version": "0.1.0",
-  "publisher": "aien-dev",
+  "description": "Syntax highlighting, snippets, and optional omc diagnostics and formatting for Omega (.om), the language of drakestapleton/omega-mv.",
+  "version": "0.2.0",
+  "publisher": "drakestapleton",
   "license": "Apache-2.0 WITH LLVM-exception",
   "author": {
     "name": "Drake Stapleton",
     "email": "drake@aienos.com"
   },
-  "homepage": "https://github.com/aien-dev/vscode-omega#readme",
+  "homepage": "https://interplane.io/drakestapleton/vscode-omega",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aien-dev/vscode-omega.git"
+    "url": "https://github.com/drakestapleton/vscode-omega.git"
   },
   "bugs": {
-    "url": "https://github.com/aien-dev/vscode-omega/issues"
+    "url": "https://github.com/drakestapleton/vscode-omega/issues"
   },
   "engines": {
     "vscode": "^1.90.0"
@@ -88,7 +88,7 @@
     }
   },
   "scripts": {
-    "test": "node --test test/omc.test.js",
+    "test": "node --test test/omc.test.js test/grammar.test.js",
     "test:vscode": "node test/vscode/run.js"
   },
   "devDependencies": {

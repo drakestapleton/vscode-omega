@@ -1,8 +1,8 @@
 name: extension
-# Tests omc.js, the snippets and the extension inside VS Code against omc born from the 408-byte seed of aien-dev/omega-mv at
-# omega.ref, measures token agreement between the TextMate grammar and aien-dev/tree-sitter-omega at
-# tree-sitter-omega.ref over every omega-mv *.om file, packages the .vsix with vsce, and on a v* tag
-# publishes it with its sha256 as a GitHub Release. Four negative controls must fail.
+# Tests omc.js, the TextMate grammar (including PCRE2 compatibility for GitHub Linguist),
+# the snippets and the extension inside VS Code against omc born from the 408-byte seed of
+# drakestapleton/omega-mv at omega.ref, packages the .vsix with vsce, and on a v* tag
+# publishes it with its sha256 as a GitHub Release. Negative controls must fail.
 on:
   push:
     branches: [main]
@@ -25,7 +25,7 @@ jobs:
         run: |
           set -eu
           ref=$(awk '$1=="commit"{print $2}' omega.ref)
-          git clone --no-checkout https://github.com/aien-dev/omega-mv "$RUNNER_TEMP/omega-mv"
+          git clone --no-checkout https://github.com/drakestapleton/omega-mv "$RUNNER_TEMP/omega-mv"
           cd "$RUNNER_TEMP/omega-mv"
           git checkout --detach "$ref"
           git worktree add --detach "$RUNNER_TEMP/omega-build" "$ref"
@@ -33,8 +33,11 @@ jobs:
           sh seed/omega-from-seed.sh > "$RUNNER_TEMP/seed.log" 2>&1 || { tail -40 "$RUNNER_TEMP/seed.log"; exit 1; }
           sha256sum seed/out/omc
           echo "OMC=$RUNNER_TEMP/omega-build/seed/out/omc" >> "$GITHUB_ENV"
-      - name: Unit tests with the real omc (diagnostics, fmt, snippets compile)
-        run: OMEGA_REQUIRE_OMC=1 npm test
+      - name: Unit and PCRE2 grammar tests with the real omc (diagnostics, fmt, snippets, grammar)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pcre2-utils > /dev/null
+          OMEGA_REQUIRE_OMC=1 OMEGA_REQUIRE_PCRE2=1 npm test
       - name: Negative control 1, an omc that accepts everything must fail the tests
         run: |
           set -u
@@ -59,48 +62,11 @@ jobs:
           grep -E 'PASS|AssertionError|failed' neg-vscode.txt || true
           [ "$rc" != 0 ] || { echo "VS Code test passed with a fake omc"; exit 1; }
           echo "negative control 2 failed as required (rc=$rc)"
-      - name: tree-sitter-omega at tree-sitter-omega.ref
+      - name: Verify test/fixtures compile with real omc
         run: |
           set -eu
-          ref=$(awk '$1=="commit"{print $2}' tree-sitter-omega.ref)
-          git clone --no-checkout https://github.com/aien-dev/tree-sitter-omega "$RUNNER_TEMP/ts"
-          cd "$RUNNER_TEMP/ts"
-          git checkout --detach "$ref"
-          npm ci --ignore-scripts
-          (cd node_modules/tree-sitter-cli && node install.js)
-          sha256sum -c tree-sitter-cli.sha256
-          sh scripts/coverage.sh --omc "$OMC" "$RUNNER_TEMP/omega-mv" > "$RUNNER_TEMP/coverage.tsv"
-          grep '^COVERAGE' "$RUNNER_TEMP/coverage.tsv"
-          awk -F'\t' '$2=="omc=accept"{print $1}' "$RUNNER_TEMP/coverage.tsv" > "$RUNNER_TEMP/accepted.txt"
-          wc -l < "$RUNNER_TEMP/accepted.txt"
-      - name: TextMate vs tree-sitter agreement (omc-accepted files and test/fixtures must agree 100%; all files reported)
-        run: |
-          set -eu
-          node test/agree.js --ts "$RUNNER_TEMP/ts" --src "$RUNNER_TEMP/omega-mv" --min 0 > agree-all.txt
-          tail -2 agree-all.txt
-          node test/agree.js --ts "$RUNNER_TEMP/ts" --src "$RUNNER_TEMP/omega-mv" --files "$RUNNER_TEMP/accepted.txt" --min 100 > agree-accepted.txt \
-            || { cat agree-accepted.txt; exit 1; }
-          tail -2 agree-accepted.txt
-          # test/fixtures: omc-accepted edge cases (names that start with note, note(...), note in text).
           for f in test/fixtures/*.om; do "$OMC" < "$f" > /dev/null || { echo "omc refuses $f"; exit 1; }; done
-          node test/agree.js --ts "$RUNNER_TEMP/ts" --src test/fixtures --min 100 > agree-fixtures.txt \
-            || { cat agree-fixtures.txt; exit 1; }
-          tail -2 agree-fixtures.txt
-          { echo '```'; echo "all files:"; tail -2 agree-all.txt; echo "omc-accepted files:"; tail -2 agree-accepted.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - name: Negative control 3, a TextMate grammar without the type words must fail agreement
-        run: |
-          set -u
-          node -e '
-            const g = require("./syntaxes/omega.tmLanguage.json");
-            const w = g.repository.words.patterns, n = w.length;
-            g.repository.words.patterns = w.filter((p) => p.name !== "support.type.builtin.omega");
-            if (g.repository.words.patterns.length !== n - 1) process.exit(3);
-            require("fs").writeFileSync(process.env.RUNNER_TEMP + "/mutant.json", JSON.stringify(g));'
-          rc=0; node test/agree.js --ts "$RUNNER_TEMP/ts" --src "$RUNNER_TEMP/omega-mv" --files "$RUNNER_TEMP/accepted.txt" \
-            --grammar "$RUNNER_TEMP/mutant.json" --min 100 > neg2.txt || rc=$?
-          tail -2 neg2.txt
-          [ "$rc" = 1 ] || { echo "mutated grammar was not caught: rc=$rc"; exit 1; }
-          echo "negative control 3 failed as required (rc=$rc)"
+          echo "all fixtures accepted by omc"
       - name: Package the .vsix with vsce
         run: |
           set -eu
@@ -123,7 +89,6 @@ jobs:
           path: |
             omega-*.vsix
             omega-*.vsix.sha256
-            agree-all.txt
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: extension
